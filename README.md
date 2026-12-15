@@ -6,6 +6,7 @@ A candid technical and reflective series documenting mechanistic interpretabilit
 - **Part 1:** [Mapping the Dark: What Happens Between a Broken Cell and a Working Experiment](./posts/01-mapping-the-dark.md) *(Published)*
 - **Part 2:** Unpacking 4-Bit Weights for TransformerLens *(Coming next)*
 - **Part 3:** Do Induction Heads Survive Grouped-Query Attention? *(In progress)*
+- **Part 4:** **Attention-Pattern Analysis:** Which Tokens Does a Head Read? *(Evidence about information routing)*
 
 ## Notebooks
 - `Attention-Heads-Similarity.ipynb` — Induction head detection across layers in `gemma-2-2b`.
