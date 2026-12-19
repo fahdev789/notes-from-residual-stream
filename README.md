@@ -25,4 +25,4 @@ Have a look the attention weights of
 * **The Mechanism:** This head acts as an **information gatherer**, retrieving the key entities from earlier in the sentence and packing their semantic representations into the current token's state so the model remembers "what" the subject of the sentence is.
 
 ## Notebooks
-- `Attention-Heads-Similarity.ipynb` — Induction head detection across layers in `gemma-2-2b`.
+- `Gemma-2_Research.ipynb` — .
