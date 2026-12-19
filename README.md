@@ -1,12 +1,28 @@
-# Under the Hood of Gemma-2: Interpretability Notes on Constrained Hardware
+# How does Gemma-2 looks to the precedence tokens from the last token?
 
-A candid technical and reflective series documenting mechanistic interpretability experiments on **Gemma-2-2B**—covering both the engineering workarounds for Grouped-Query Attention (GQA) and the mental game of debugging stubborn research setups.
+Hey, this repo is the starting of my Research on Gemma-2 for its internal representations on the prompts. For example, "The Effiel Tower is located in the city of" see the final token `of` how does it work when Gemma-2 distribute its attention weights to other tokens. Let's look at it as `[2, 651, 10300, 39912, 10769, 376, 5634, 575, 573, 3192, 576]` here `576` is the final token, the goal is not merely what we will get the output but also how does the output is constructing. As if you can closely look `576` it is sitting somewhere in the activation space of the model, you can consider the numbers are sub-species at different locations in residual stream.
 
-## Series Index
-- **Part 1:** [Mapping the Dark: What Happens Between a Broken Cell and a Working Experiment](./posts/01-mapping-the-dark.md) *(Published)*
-- **Part 2:** Unpacking 4-Bit Weights for TransformerLens *(Coming next)*
-- **Part 3:** Do Induction Heads Survive Grouped-Query Attention? *(In progress)*
-- **Part 4:** **Attention-Pattern Analysis:** Which Tokens Does a Head Read? *(Evidence about information routing)*
+Have a look the attention weights of
+
+### 📊 Top Attention Heads from the Final Token ('of')
+
+| Target Token | Rank 1 Head (Weight) | Rank 2 Head (Weight) | Rank 3 Head (Weight) |
+| :--- | :--- | :--- | :--- |
+| **[BOS]** | Head 0 (0.8079) | Head 3 (0.7634) | Head 1 (0.6926) |
+| **The** | Head 4 (0.0120) | Head 5 (0.0115) | Head 0 (0.0083) |
+| **Eiffel** | Head 5 (0.0392) | Head 4 (0.0231) | Head 2 (0.0217) |
+| **Tower** | Head 5 (0.0555) | Head 2 (0.0349) | Head 4 (0.0341) |
+| **is** | Head 5 (0.0438) | Head 2 (0.0171) | Head 3 (0.0091) |
+| **located** | Head 5 (0.0385) | Head 6 (0.0382) | Head 4 (0.0166) |
+| **in** | Head 4 (0.2650) | Head 2 (0.1487) | Head 6 (0.0602) |
+| **the** | Head 6 (0.0772) | Head 0 (0.0461) | Head 2 (0.0453) |
+| **city** | Head 6 (0.1227) | Head 3 (0.0931) | Head 1 (0.0485) |
+| **of** | Head 7 (0.8086) | Head 6 (0.4355) | Head 5 (0.2735) |
+
+
+#### The Subject Router / Entity Collector (Head 5)
+* **What we observed:** Head 5 focuses heavily on the subjects of our prompt: `'Eiffel'` (Weight: **0.0392**) and `'Tower'` (Weight: **0.0555**).
+* **The Mechanism:** This head acts as an **information gatherer**, retrieving the key entities from earlier in the sentence and packing their semantic representations into the current token's state so the model remembers "what" the subject of the sentence is.
 
 ## Notebooks
 - `Attention-Heads-Similarity.ipynb` — Induction head detection across layers in `gemma-2-2b`.
