@@ -1,4 +1,4 @@
-# How does Gemma-2 looks to the precedence tokens from the last token?
+# How does Gemma-2 looks to the precedence tokens from the final token?
 
 Hey, this repo is the starting of my Research on Gemma-2 for its internal representations on the prompts. For example, "The Effiel Tower is located in the city of" see the final token `of` how does it work when Gemma-2 distribute its attention weights to other tokens. Let's look at it as `[2, 651, 10300, 39912, 10769, 376, 5634, 575, 573, 3192, 576]` here `576` is the final token, the goal is not merely what we will get the output but also how does the output is constructing. As if you can closely look `576` it is sitting somewhere in the activation space of the model, you can consider the numbers are sub-species at different locations in residual stream.
 
