@@ -41,6 +41,19 @@ Here, the comparison is to demonstration of what exactly these 2 heads read from
 ![Layer 25 Contextual Ambuigity](./images/Contextual-Ambuigity.png)
 
 
+
+### 🔬 Observation: Head 5 Ablation & "Negative" Head Influence
+
+During our ablation test of **Head 5**, we observed a highly interesting result:
+
+| Prompt | Target Token | Clean Probability | Ablated H5 Probability | Change |
+| :--- | :--- | :---: | :---: | :---: |
+| **Prompt A (made of...)** | `' iron'` | **44.2%** | **45.6%** | **+1.4%** 📈 |
+| **Prompt B (symbol of...)** | `' Paris'` | **42.8%** | **45.1%** | **+2.3%** 📈 |
+
+#### Why does ablating a head *improve* performance?
+1. **Negative Heads / Suppressors**: In transformers, not all attention heads are cooperatively driving the model toward the target logit. Some heads function to damp down confident predictions or maintain balance/entropy in the vocabulary projection. When we ablate them, we remove this damping constraint.
+2. **Information Sinks and Dilution**: Because Head 5 mainly routes its attention to the start-of-sequence token (`<bos>`), it might be pulling representation energy out of the active context into a "null space". Removing it allows other cooperative semantic heads to dominate the final attention mixing, thus boosting the targeted logits.
 ---
 
 
