@@ -24,14 +24,15 @@ Have a look the attention weights of
 * **What we observed:** Head 5 focuses heavily on the subjects of our prompt: `'Eiffel'` (Weight: **0.0392**) and `'Tower'` (Weight: **0.0555**).
 * **The Mechanism:** This head acts as an **information gatherer**, retrieving the key entities from earlier in the sentence and packing their semantic representations into the current token's state so the model remembers "what" the subject of the sentence is.
 
+
 ---
-#### Contextual and Information Comparison from Layer 26
+### Contextual and Information Comparison from Layer 26 `Gemma2-Head5-Entity_Collector.ipynb`
 
 **Analyzing Head 4 vs Head 5**
 
 Here, the comparison is to demonstration of what exactly these 2 heads read from the final token position. To show this, *we will inspect Final Layer 25 in Python Indexing.*
 
-# Minimal-pair prompts: identical main entity ("Eiffel Tower"), different context
+#### Minimal-pair prompts: identical main entity ("Eiffel Tower"), different context
 
 `prompt_a = "Built for the 1889 World's Fair, the Eiffel Tower is made of"`
 
