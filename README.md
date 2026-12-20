@@ -34,6 +34,7 @@ Here, the comparison is to demonstration of what exactly these 2 heads read from
 # Minimal-pair prompts: identical main entity ("Eiffel Tower"), different context
 
 `prompt_a = "Built for the 1889 World's Fair, the Eiffel Tower is made of"`
+
 `prompt_b = "Lit up with golden sparkles at night, the Eiffel Tower is a symbol of"`
 
 ![Layer 25 Contextual Ambuigity](./images/Contextual-Ambuigity.png)
@@ -43,4 +44,5 @@ Here, the comparison is to demonstration of what exactly these 2 heads read from
 
 
 ## Notebooks
-- `Gemma-2_Research.ipynb` — .
+- `Gemma-2_Research.ipynb` — General way of looking with single prompt.
+- `Gemma2-Head5-Entity_Collector.ipynb` - See specifically the Head 5 to response of Final Token
