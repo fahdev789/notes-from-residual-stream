@@ -56,7 +56,7 @@ During our ablation test of **Head 5**, we observed a highly interesting result:
 2. **Information Sinks and Dilution**: Because Head 5 mainly routes its attention to the start-of-sequence token (`<bos>`), it might be pulling representation energy out of the active context into a "null space". Removing it allows other cooperative semantic heads to dominate the final attention mixing, thus boosting the targeted logits.
 ---
 
----
+#### Google Colab [Head 5 Exploration](https://colab.research.google.com/drive/1PlGvD8DaACbpR-o4_1xmabshZwuWqBL4?usp=sharing)
 
 ![Head 5 working](./images/supression-comparison-H5.png)
 
