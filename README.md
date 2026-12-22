@@ -56,7 +56,33 @@ During our ablation test of **Head 5**, we observed a highly interesting result:
 2. **Information Sinks and Dilution**: Because Head 5 mainly routes its attention to the start-of-sequence token (`<bos>`), it might be pulling representation energy out of the active context into a "null space". Removing it allows other cooperative semantic heads to dominate the final attention mixing, thus boosting the targeted logits.
 ---
 
+---
 
+![Head 5 working](./images/supression-comparison-H5.png)
+
+### 🔍 Side-by-Side Breakdown
+
+### 1. Left Graph: Change in Target Token Probability ($\text{Ablated} - \text{Clean}$)
+
+* **What it tests:** Does removing Head 5 make the model *more* confident in the right answer?
+* **The evidence:** For 5 out of the 8 prompts (green bars: `P1`, `P3`, `P4`, `P5`, `P6`), removing Head 5 **increases** the probability of the target token (up to nearly `+0.06` on `P1`). This is classic suppressor behavior—when active, Head 5 is actively pushing down the logit/probability of the correct token.
+* **The exceptions:** On `P2`, `P7`, and `P8` (red bars), ablating it actually slightly *decreases* target probability, meaning it wasn't suppressing the target there (or was slightly helping).
+
+
+### 2. Right Graph: Change in Vocabulary Entropy ($\text{Ablated} - \text{Clean}$)
+
+* **What it tests:** Does removing Head 5 make the model's output distribution sharper (less uncertain)?
+* **The evidence:** On the exact same 5 prompts (blue bars: `P1`, `P3`, `P4`, `P5`, `P6`), removing Head 5 causes a **drop in entropy** (down to `-0.14` on `P5`). Suppressor heads often act by injecting noise or boosting alternative tokens to flatten the distribution; removing that suppression makes the model much more decisive.
+* **The exceptions:** `P7` and `P8` show an increase in entropy (red bars), mirroring the left graph where Head 5's removal hurt performance.
+
+---
+
+### 💡 Conclusion
+
+The dual-metric comparison **supports the hypothesis** that Head 5 acts as a context-dependent suppressor head—specifically dampening target token confidence and increasing output uncertainty on prompts `P1` and `P3`–`P6`.
+
+
+---
 ## Notebooks
 - `Gemma-2_Research.ipynb` — General way of looking with single prompt.
 - `Gemma2-Head5-Entity_Collector.ipynb` - See specifically the Head 5 to response of Final Token
